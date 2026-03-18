@@ -14,7 +14,7 @@ pipeline {
         stage('Checkout Playbooks') {
             steps {
                 git branch: 'main',
-                    url: 'https://gitlab.dominio.com.br/infraestrutura/ansible.git',
+                    url: 'https://gitlab.dominio.com.br/repositorio/ansible.git',
                     credentialsId: "${GIT_CREDENTIALS_ID}"
             }
         }
