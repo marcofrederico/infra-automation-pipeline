@@ -1,0 +1,1 @@
+wget https://packages.wazuh.com/4.x/apt/pool/main/w/wazuh-agent/wazuh-agent_4.14.1-1_amd64.deb && sudo WAZUH_MANAGER='wazuh.dominio.com.br' WAZUH_REGISTRATION_PASSWORD='YOUR_PASSWORD' WAZUH_AGENT_GROUP='Linux' dpkg -i ./wazuh-agent_4.14.1-1_amd64.deb

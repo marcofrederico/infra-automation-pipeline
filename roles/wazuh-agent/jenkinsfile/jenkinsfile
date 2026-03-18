@@ -1,0 +1,42 @@
+pipeline {
+    agent any
+
+    parameters {
+        string(name: 'TARGET_HOST', defaultValue: '', description: 'Informe os hosts (ex: host.dominio.com.br,host.dominio.com.br)')
+    }
+
+    environment {
+        GIT_CREDENTIALS_ID = 'git_web_pass'
+        SSH_KEY = 'ansible_ssh_key'
+    }
+
+    stages {
+        stage('Checkout Playbooks') {
+            steps {
+                git branch: 'main',
+                    url: 'https://gitlab.dominio.com.br/infraestrutura/ansible.git',
+                    credentialsId: "${GIT_CREDENTIALS_ID}"
+            }
+        }
+
+        stage('Executar Playbook') {
+            steps {
+                sshagent(credentials: ["${SSH_KEY}"]) {
+            sh '''
+                ssh -o StrictHostKeyChecking=no user@ip_ansible_host \
+                "cd /etc/ansible && ansible-playbook -i ${TARGET_HOST}, roles/wazuh_agent/playbooks/wazuh_agent.yml -l ${TARGET_HOST}"
+            '''
+                }
+            }
+        }
+    }
+
+    post {
+        always {
+            echo "Pipeline finalizado para host(s): ${TARGET_HOST}"
+        }
+    }
+}
+
+
+

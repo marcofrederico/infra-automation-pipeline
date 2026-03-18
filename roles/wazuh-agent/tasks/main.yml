@@ -1,0 +1,27 @@
+- name: Copia script de instalação
+  copy:
+    src: script/
+    dest: /tmp
+    owner: #User
+    group: #UserGroup
+    mode: '0755'
+
+- name: Rodar script remoto com permissões
+  shell: |
+    chmod +x /tmp/install_wazuh_agent.sh
+    /tmp/install_wazuh_agent.sh
+
+- name: Remover o script install_wazuh_agent.sh
+  file:
+    path: /tmp/install_wazuh_agent.sh
+    state: absent
+
+- name: Recarregar daemon do systemd
+  systemd:
+    daemon_reload: yes      
+
+- name: Inicia o serviço do Wazuh Agent
+  service:
+    name: wazuh-agent.service
+    state: started
+    enabled: yes

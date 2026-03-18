@@ -1,0 +1,6 @@
+- name: Instalar e configurar Wazuh Agent
+  hosts: all
+  become: yes
+  roles:
+    - wazuh_agent
+

@@ -1,0 +1,28 @@
+- name: Instalar Zabbix Agent 2 em sistemas baseados em Debian
+  apt:
+    name: "{{ zabbix_agent2_package }}"
+    state: present
+    update_cache: yes
+    cache_valid_time: 3600
+  when: ansible_os_family == "Debian"
+
+- name: Instalar Zabbix Agent 2 em sistemas baseados em RedHat
+  yum:
+    name: "{{ zabbix_agent2_package }}"
+    state: present
+  when: ansible_os_family == "RedHat"
+
+- name: Copiar arquivo de config do Zabbix
+  template:
+    src: zabbix_agent2.conf.j2
+    dest: /etc/zabbix/zabbix_agent2.conf
+    owner: root
+    group: root
+    mode: '0644'
+
+- name: Garantir que o serviço zabbix-agent2 esta rodando
+  service:
+    name: zabbix-agent2
+    state: started
+    enabled: yes
+

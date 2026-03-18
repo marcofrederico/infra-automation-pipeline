@@ -1,0 +1,7 @@
+[linux_servers]
+host1 ansible_host=seu-ip
+host2 ansible_host=seu-ip
+host3 ansible_host=seu-ip
+host4 ansible_host=seu-ip
+
+[windows_server]
